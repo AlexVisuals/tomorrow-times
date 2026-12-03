@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tomorrow Times · Barcelona, 2050 · Una ciudad. Cuatro barrios. Cuatro futuros.</title>
+  <meta name="description" content="Tomorrow Times es un periódico digital ficticio ambientado en la Barcelona de 2050. Cuatro reportajes de ficción especulativa sobre cómo la inteligencia artificial transforma el Raval, el Poblenou, Sant Antoni y la Barceloneta.">
+  <meta name="theme-color" content="#eae0ce">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Tomorrow Times · Barcelona, 2050">
+  <meta property="og:description" content="Periódico ficticio: una ciudad, cuatro barrios, cuatro futuros. El futuro no será igual para todos.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&amp;family=Crimson+Pro:ital,wght@0,400..700;1,400..700&amp;family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/portada.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <div class="fiction-banner" role="note">
+    <p class="wrap"><strong>Ficción especulativa.</strong> Tomorrow Times es un periódico imaginario: sus noticias son inventadas y las fotografías se han generado con inteligencia artificial.</p>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap topbar">
+      <p class="topbar__date">Barcelona · <time datetime="2050-12-01">Jueves, 1 de diciembre de 2050</time></p>
+      <nav class="site-nav" aria-label="Secciones">
+        <ul>
+          <li><a href="index.html" aria-current="page">Portada</a></li>
+          <li><a href="raval.html">Educación <span class="site-nav__barrio">El Raval</span></a></li>
+          <li><a href="poblenou.html">Trabajo <span class="site-nav__barrio">Poblenou</span></a></li>
+          <li><a href="sant-antoni.html">Movilidad <span class="site-nav__barrio">Sant Antoni</span></a></li>
+          <li><a href="barceloneta.html">Sociedad <span class="site-nav__barrio">Barceloneta</span></a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="wrap masthead">
+      <div class="masthead__ears">
+        <p>Edición especial<br>Vol. I · Nº 1</p>
+        <p>Ficción especulativa<br>Imágenes generadas con IA</p>
+      </div>
+      <h1 class="masthead__title">Tomorrow Times</h1>
+      <div class="masthead__dateline">
+        <p>Barcelona, 2050</p>
+        <p class="masthead__motto">«El futuro no será igual para todos»</p>
+        <p>Una ciudad · Cuatro barrios · Cuatro futuros</p>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido" class="wrap">
+
+    <!-- Noticia principal: El Raval -->
+    <article class="lead">
+      <div class="lead__text">
+        <p class="lead__label">Reportaje principal</p>
+        <p class="kicker"><span class="kicker__num">01</span> Educación · El Raval</p>
+        <h2 class="lead__title"><a href="raval.html">El aula que aprende de cada alumno</a></h2>
+        <p class="lead__dek">Desde hace seis cursos, los institutos públicos del Raval combinan profesorado y tutores de inteligencia artificial que adaptan cada lección al ritmo de cada estudiante. Las notas mejoran, pero el barrio se pregunta si la tecnología está cerrando la brecha educativa o solo la está cambiando de sitio.</p>
+        <p class="lead__excerpt">Son las ocho y media de la mañana en un instituto público de la calle de la Cera y en el aula de tercero de ESO no hay una sola lección, sino veinticuatro. Cada alumno abre su pantalla y encuentra una propuesta distinta, pensada solo para él.</p>
+        <a class="button" href="raval.html">Leer el reportaje completo <span aria-hidden="true">→</span></a>
+      </div>
+      <figure class="photo lead__media">
+        <img fetchpriority="high" src="img/raval-1024.webp" srcset="img/raval-640.webp 640w, img/raval-1024.webp 1024w, img/raval-1600.webp 1600w" sizes="(min-width: 56rem) 58vw, 100vw" width="1024" height="687" alt="Aula de un instituto público con ventanas de madera y paredes desconchadas. Una veintena de adolescentes trabaja con tabletas y pequeñas pantallas transparentes mientras el profesor se inclina para ayudar a un alumno.">
+        <figcaption>
+          <span>Un aula de tercero de ESO en un instituto público del Raval.</span>
+          <span class="ai-credit">Imagen generada con IA · Gemini Nano Banana</span>
+        </figcaption>
+      </figure>
+      <p class="lead__question">¿Puede un tutor artificial garantizar la igualdad de oportunidades?</p>
+    </article>
+
+    <!-- Sumario: los otros tres reportajes, con su pregunta -->
+    <section class="sumario" aria-labelledby="sumario-titulo">
+      <div class="section-head">
+        <h2 id="sumario-titulo">Una ciudad. Cuatro barrios. Cuatro futuros.</h2>
+        <p>Sumario</p>
+      </div>
+      <div class="sumario__grid ruled-cols">
+        <article class="card">
+          <figure class="photo">
+            <img src="img/poblenou-640.webp" srcset="img/poblenou-640.webp 640w, img/poblenou-1024.webp 1024w" sizes="(min-width: 47.5rem) 30vw, 100vw" width="640" height="430" loading="lazy" alt="Antigua nave industrial de ladrillo donde un trabajador veterano y una joven revisan una pieza mientras, al fondo, un operario suelda junto a un brazo robótico.">
+            <figcaption><span class="ai-credit">Imagen generada con IA</span></figcaption>
+          </figure>
+          <p class="kicker"><span class="sumario__num">02</span> Trabajo · Poblenou</p>
+          <h3 class="card__title"><a class="stretched-link" href="poblenou.html">Las fábricas vuelven al Poblenou, pero con menos manos</a></h3>
+          <p class="card__dek">Las viejas naves vuelven a producir con robots colaborativos. El trabajo es menos duro, pero no hay sitio para todos.</p>
+          <p class="sumario__question">¿Quién se queda con lo que producen las máquinas?</p>
+          <p class="card__more" aria-hidden="true">Leer reportaje →</p>
+        </article>
+        <article class="card">
+          <figure class="photo">
+            <img src="img/sant-antoni-640.webp" srcset="img/sant-antoni-640.webp 640w, img/sant-antoni-1024.webp 1024w" sizes="(min-width: 47.5rem) 30vw, 100vw" width="640" height="430" loading="lazy" alt="Calle de Sant Antoni al atardecer con el asfalto mojado, un autobús eléctrico en el centro y ciclistas en un carril bici separado por bolardos verdes.">
+            <figcaption><span class="ai-credit">Imagen generada con IA</span></figcaption>
+          </figure>
+          <p class="kicker"><span class="sumario__num">03</span> Movilidad · Sant Antoni</p>
+          <h3 class="card__title"><a class="stretched-link" href="sant-antoni.html">Sant Antoni, el barrio donde la calle decide quién pasa</a></h3>
+          <p class="card__dek">Semáforos que se adaptan y autobuses sin conductor han calmado el barrio. A cambio, cada trayecto deja un rastro de datos.</p>
+          <p class="sumario__question">¿Cuántos datos estamos dispuestos a ceder para movernos mejor?</p>
+          <p class="card__more" aria-hidden="true">Leer reportaje →</p>
+        </article>
+        <article class="card">
+          <figure class="photo">
+            <img src="img/barceloneta-640.webp" srcset="img/barceloneta-640.webp 640w, img/barceloneta-1024.webp 1024w" sizes="(min-width: 47.5rem) 30vw, 100vw" width="640" height="430" loading="lazy" alt="Calle estrecha de la Barceloneta con el mar al fondo; una pareja mayor descansa en sillas plegables mientras pasan turistas con mochila.">
+            <figcaption><span class="ai-credit">Imagen generada con IA</span></figcaption>
+          </figure>
+          <p class="kicker"><span class="sumario__num">04</span> Sociedad · Barceloneta</p>
+          <h3 class="card__title"><a class="stretched-link" href="barceloneta.html">La Barceloneta, el barrio que cuenta a sus visitantes</a></h3>
+          <p class="card__dek">Un algoritmo decide cuánta gente cabe en sus calles. Los vecinos recuperan espacio, pero se sienten observados.</p>
+          <p class="sumario__question">¿Cuánto control aceptamos para recuperar el barrio?</p>
+          <p class="card__more" aria-hidden="true">Leer reportaje →</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Nota de la redacción y aviso de ficción -->
+    <section class="editorial" aria-labelledby="editorial-titulo">
+      <div class="editorial__text">
+        <p class="kicker">Nota de la redacción</p>
+        <h2 id="editorial-titulo">Por qué un periódico de 2050</h2>
+        <div class="editorial__columns">
+          <p>Tomorrow Times es un periódico imaginario. Sus noticias están ambientadas en la Barcelona de 2050 y no describen hechos reales: son ficción especulativa, escrita para pensar desde hoy cómo la inteligencia artificial podría cambiar la educación, el trabajo, la movilidad y la vida de los barrios.</p>
+          <p>No queremos dibujar una utopía ni una distopía, sino una ciudad reconocible en la que un mismo avance puede mejorar la vida de unos y complicar la de otros. Por eso cada reportaje cuenta lo que se gana y también lo que está en juego.</p>
+          <p>Las personas que aparecen en estas páginas no existen, y las cifras y declaraciones son inventadas. Las fotografías se han generado con inteligencia artificial (Gemini Nano Banana) y no muestran lugares ni personas reales.</p>
+        </div>
+      </div>
+      <aside class="motto" aria-label="Lema del periódico">
+        <p class="motto__text">El futuro no será igual para todos.</p>
+        <p class="motto__sign">Una ciudad. Cuatro barrios. Cuatro futuros.</p>
+      </aside>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="site-footer__grid">
+        <div>
+          <p class="site-footer__brand">Tomorrow Times</p>
+          <p class="site-footer__motto">Barcelona, 2050. El futuro no será igual para todos.</p>
+        </div>
+        <div>
+          <h2>Aviso</h2>
+          <p>Periódico ficticio. Todas las noticias, personas, cifras y declaraciones son inventadas. Las fotografías se han generado con inteligencia artificial.</p>
+        </div>
+        <div>
+          <h2>Proyecto</h2>
+          <p>Reto 3 de IA Generativa para la Creación Multimedia (UOC). Alejandro Poyatos Martín, 2026.</p>
+          <p>Imágenes: Gemini Nano Banana. Textos y código elaborados con apoyo de Claude (Anthropic).</p>
+        </div>
+        <nav aria-label="Secciones (pie de página)">
+          <h2>Secciones</h2>
+          <ul>
+            <li><a href="index.html">Portada</a></li>
+            <li><a href="raval.html">Educación · El Raval</a></li>
+            <li><a href="poblenou.html">Trabajo · Poblenou</a></li>
+            <li><a href="sant-antoni.html">Movilidad · Sant Antoni</a></li>
+            <li><a href="barceloneta.html">Sociedad · Barceloneta</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="site-footer__legal">Tomorrow Times no es un medio de comunicación real. Proyecto académico sin finalidad comercial.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,203 @@
+@charset "UTF-8";
+/* ==========================================================================
+   Tomorrow Times · portada.css
+   Solo para index.html. Parte del wireframe 01 del R2 con un cambio del R3:
+   la cabecera gigante abre la página y las tres noticias secundarias
+   se integran en el sumario, debajo de la noticia principal.
+
+   1. Noticia principal
+   2. Sumario: los otros tres reportajes
+   3. Nota de la redacción
+   4. Responsive
+   ========================================================================== */
+
+/* 1. Noticia principal ---------------------------------------------------- */
+.lead {
+  display: grid;
+  grid-template:
+    "text media" auto
+    "text question" 1fr / minmax(0, 5fr) minmax(0, 7fr);
+  gap: 1.5rem clamp(1.5rem, 3.5vw, 3.5rem);
+  padding-block: clamp(2rem, 4vw, 3.5rem);
+}
+
+.lead__text {
+  grid-area: text;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.lead__label {
+  align-self: flex-start;
+  padding: 0.3rem 0.6rem;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.lead__title {
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+
+.lead__title a {
+  text-decoration: none;
+}
+
+.lead__dek {
+  font-size: clamp(1.25rem, 1.6vw, 1.4rem);
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.lead__excerpt {
+  padding-top: 1.25rem;
+  border-top: var(--rule);
+  font-size: 1.125rem;
+  line-height: 1.55;
+}
+
+.lead__excerpt::first-letter {
+  float: left;
+  margin: 0.06em 0.1em 0 0;
+  color: var(--color-red);
+  font-family: var(--font-display);
+  font-size: 3.9em;
+  font-weight: 900;
+  line-height: 0.8;
+}
+
+.lead__text .button {
+  align-self: flex-start;
+  margin-top: 0.25rem;
+}
+
+.lead__media {
+  grid-area: media;
+}
+
+.lead__question {
+  grid-area: question;
+  align-self: start;
+  padding-top: 1rem;
+  border-top: 3px solid var(--color-red);
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 2.2vw, 1.875rem);
+  font-style: italic;
+  line-height: 1.2;
+}
+
+/* 2. Sumario --------------------------------------------------------------- */
+/* Usa la utilidad .ruled-cols de base.css para los filetes verticales */
+.sumario__grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding-block: 1.5rem;
+}
+
+.sumario .photo img {
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.sumario .kicker {
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.sumario__num {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 4vw, 3.25rem);
+  font-style: italic;
+  letter-spacing: 0;
+  line-height: 0.9;
+}
+
+.sumario__question {
+  padding-top: 0.75rem;
+  border-top: var(--rule);
+  font-family: var(--font-display);
+  font-size: 1.1875rem;
+  font-style: italic;
+  line-height: 1.25;
+}
+
+/* 3. Nota de la redacción ------------------------------------------------- */
+.editorial {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  margin-top: clamp(2rem, 4vw, 3rem);
+  padding-top: clamp(1.5rem, 3vw, 2.5rem);
+  border-top: var(--rule-thick);
+}
+
+.editorial__text {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.editorial__text h2 {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.editorial__columns {
+  columns: 2 18rem;
+  column-gap: 2.5rem;
+  column-rule: var(--rule);
+}
+
+.editorial__columns p + p {
+  margin-top: 0.75rem;
+}
+
+.motto {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  background: var(--color-stone);
+  color: var(--color-paper-light);
+}
+
+/* Solo texto grande y en negrita: cumple AA para texto grande (3,7:1) */
+.motto__text {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 4.5vw, 3.75rem);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.motto__sign {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* 4. Responsive ----------------------------------------------------------- */
+@media (max-width: 56rem) {
+  .lead {
+    grid-template: "media" "text" "question" / minmax(0, 1fr);
+  }
+
+  .editorial {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 47.5rem) {
+  .sumario__grid {
+    --col-gap: 2.5rem;
+    grid-template-columns: 1fr;
+  }
+}

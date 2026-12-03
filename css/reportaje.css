@@ -1,0 +1,382 @@
+@charset "UTF-8";
+/* ==========================================================================
+   Tomorrow Times · reportaje.css
+   Plantilla común de los cuatro reportajes (wireframe 02 del R2):
+   cabecera, categoría, titular, entradilla, fotografía y desarrollo.
+
+   1. Cabecera del reportaje
+   2. Fotografía principal
+   3. Cuerpo del texto y columna lateral
+   4. Recursos editoriales (cita, balance, cajas)
+   5. Nota de ficción y "Sigue leyendo"
+   6. Responsive
+   ========================================================================== */
+
+/* 1. Cabecera del reportaje ---------------------------------------------- */
+.article-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  padding-block: clamp(2rem, 5vw, 3.75rem) clamp(1.5rem, 3vw, 2.25rem);
+  text-align: center;
+}
+
+.article-header .kicker {
+  justify-content: center;
+}
+
+.article-title {
+  max-width: 20ch;
+  font-size: clamp(2.375rem, 6vw, 5.25rem);
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  line-height: 0.98;
+}
+
+.article-dek {
+  max-width: 46rem;
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  font-style: italic;
+  line-height: 1.42;
+}
+
+.byline {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem 1.5rem;
+  width: 100%;
+  margin-top: 0.5rem;
+  padding-block: 0.6rem;
+  border-block: var(--rule);
+  color: var(--color-stone-text);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.byline strong {
+  color: var(--color-ink);
+}
+
+/* 2. Fotografía principal -------------------------------------------------- */
+.article-hero img {
+  max-height: 78vh;
+  object-fit: cover;
+}
+
+/* 3. Cuerpo y columna lateral ---------------------------------------------- */
+.article-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 42rem) minmax(15rem, 20rem);
+  justify-content: center;
+  gap: clamp(2rem, 5vw, 5rem);
+  padding-top: clamp(2rem, 4vw, 3rem);
+}
+
+.article-body {
+  font-size: clamp(1.1875rem, 1.4vw, 1.3125rem);
+  line-height: 1.62;
+}
+
+.article-body > * + * {
+  margin-top: 1.1em;
+}
+
+.article-body > p:first-child::first-letter {
+  float: left;
+  margin: 0.05em 0.1em 0 0;
+  color: var(--color-red);
+  font-family: var(--font-display);
+  font-size: 4.4em;
+  font-weight: 900;
+  line-height: 0.8;
+}
+
+.article-body h2 {
+  margin-top: 2em;
+  padding-top: 0.75rem;
+  border-top: var(--rule);
+  font-size: clamp(1.5rem, 2.4vw, 1.875rem);
+  line-height: 1.15;
+}
+
+.article-body h2::before {
+  content: "";
+  display: inline-block;
+  width: 0.5em;
+  height: 0.5em;
+  margin-right: 0.5em;
+  background: var(--color-red);
+  vertical-align: 0.1em;
+}
+
+.article-body h2 + p {
+  margin-top: 0.6em;
+}
+
+.article-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  align-self: start;
+  position: sticky;
+  top: 1.5rem;
+}
+
+.factbox {
+  padding: 1.25rem 1.25rem 1.5rem;
+  border-top: var(--rule-thick);
+  background: var(--color-paper-dark);
+  font-size: 1.0625rem;
+  line-height: 1.45;
+}
+
+.factbox h2 {
+  margin-bottom: 0.9rem;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.factbox dl {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.factbox dt {
+  color: var(--color-stone-text);
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.factbox dd {
+  margin: 0.1rem 0 0;
+}
+
+.steps {
+  counter-reset: step;
+}
+
+.steps li {
+  position: relative;
+  padding-left: 2.25rem;
+  counter-increment: step;
+}
+
+.steps li + li {
+  margin-top: 0.75rem;
+}
+
+.steps li::before {
+  content: counter(step, decimal-leading-zero);
+  position: absolute;
+  top: -0.1em;
+  left: 0;
+  color: var(--color-red);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-style: italic;
+  font-weight: 700;
+}
+
+.factbox__note {
+  margin-top: 1rem;
+  color: var(--color-stone-text);
+  font-size: 0.9375rem;
+  font-style: italic;
+}
+
+/* 4. Recursos editoriales -------------------------------------------------- */
+.pullquote {
+  margin-block: 2em !important;
+  padding-block: 1.25rem;
+  border-top: 3px solid var(--color-red);
+  border-bottom: var(--rule);
+  text-align: center;
+}
+
+.pullquote blockquote p {
+  font-family: var(--font-display);
+  font-size: clamp(1.625rem, 3vw, 2.25rem);
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+/* Evita el doble filete cuando un subtítulo sigue a la cita */
+.pullquote + h2 {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.pullquote figcaption {
+  margin-top: 0.75rem;
+  color: var(--color-stone-text);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.balance {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-block: 2.25em !important;
+  border-block: var(--rule-thick);
+  font-size: 1.0625rem;
+  line-height: 1.45;
+}
+
+.balance h2 {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 0.75rem 0;
+  border-top: 0;
+  border-bottom: var(--rule);
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.balance h2::before {
+  display: none;
+}
+
+.balance__col {
+  padding: 1rem 1.25rem 1.25rem 0;
+}
+
+.balance__col + .balance__col {
+  padding: 1rem 0 1.25rem 1.25rem;
+  border-left: var(--rule);
+}
+
+.balance h3 {
+  margin-bottom: 0.6rem;
+  font-size: 1.25rem;
+}
+
+.balance li {
+  position: relative;
+  padding-left: 1.4rem;
+}
+
+.balance li + li {
+  margin-top: 0.45rem;
+}
+
+.balance li::before {
+  position: absolute;
+  left: 0;
+  color: var(--color-red);
+  font-family: var(--font-sans);
+  font-weight: 800;
+}
+
+.balance__col--plus li::before {
+  content: "+";
+}
+
+.balance__col--minus li::before {
+  content: "–";
+}
+
+/* 5. Nota de ficción y "Sigue leyendo" ------------------------------------ */
+.fiction-note {
+  margin-top: 2.5em !important;
+  padding: 1rem 1.25rem;
+  border-left: 4px solid var(--color-red);
+  background: var(--color-paper-light);
+  color: var(--color-stone-text);
+  font-size: 1rem;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.fiction-note strong {
+  color: var(--color-red);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-style: normal;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.read-next {
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+}
+
+/* Usa la utilidad .ruled-cols de base.css para los filetes verticales */
+.read-next__grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding-top: 1.5rem;
+}
+
+.read-next .photo img {
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+/* 6. Responsive ------------------------------------------------------------ */
+@media (max-width: 62rem) {
+  .article-layout {
+    grid-template-columns: minmax(0, 42rem);
+  }
+
+  .article-aside {
+    position: static;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 47.5rem) {
+  .article-header {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .article-header .kicker,
+  .byline {
+    justify-content: flex-start;
+  }
+
+  .article-hero img {
+    max-height: none;
+  }
+
+  .article-aside {
+    grid-template-columns: 1fr;
+  }
+
+  .balance {
+    grid-template-columns: 1fr;
+  }
+
+  .balance__col,
+  .balance__col + .balance__col {
+    padding: 1rem 0;
+  }
+
+  .balance__col + .balance__col {
+    border-top: var(--rule);
+    border-left: 0;
+  }
+
+  .read-next__grid {
+    --col-gap: 2.5rem;
+    grid-template-columns: 1fr;
+  }
+}
